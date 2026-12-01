@@ -1,5 +1,16 @@
 [
   {
+    "year": "2027",
+    "title": "Anticipating Physical Consequences: Skill-Conditioned World Tokens for Robotic Manipulation",
+    "authors": "Shuyang Hao, Shuaijun Liu, Chenglong Zhang, Feiyang You, Ningxin Su",
+    "venue": "AAAI",
+    "pdf": null,
+    "code": null,
+    "project": null,
+    "slides": null,
+    "award": null
+  },
+  {
     "year": "2026",
     "title": "Beyond Appearance Shifts: Task-Semantic Action Calibration for VLA Models",
     "authors": "Shuaijun Liu, Feiyang You, Chengyu Wu, Shuyang Hao, Chenglong Zhang, Jingyao Cai, Xingwei Chen, Li Sun, Ningxin Su",
