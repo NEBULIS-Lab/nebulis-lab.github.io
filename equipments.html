@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Equipments - NEBULIS Lab</title>
     <meta name="description" content="Laboratory equipment and hardware used in NEBULIS Lab">
-    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/main.css?v=equipment-4">
     <link rel="icon" type="image/png" href="image/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,11 +53,37 @@
     <main>
         <section class="equipments-section">
             <div class="container">
-                <h2 class="section-title">Laboratory Equipments</h2>
-                <p class="equipment-intro">
-                    Core hardware assets currently listed for lab research and demonstrations.
-                </p>
+                <section class="gpu-section" aria-labelledby="gpu-heading">
+                    <h2 id="gpu-heading" class="section-title">GPUs</h2>
+                    <div class="equipment-grid">
+                        <article class="equipment-card">
+                            <div class="equipment-image">
+                                <img src="image/equipments/rtx-5880-ada.webp" alt="NVIDIA RTX 5880 Ada" loading="lazy">
+                            </div>
+                            <div class="equipment-info">
+                                <h3>NVIDIA RTX 5880 Ada</h3>
+                                <ul class="equipment-meta">
+                                    <li><strong>Count:</strong> 8</li>
+                                    <li><strong>Memory per GPU:</strong> 48 GB</li>
+                                </ul>
+                            </div>
+                        </article>
+                        <article class="equipment-card">
+                            <div class="equipment-image">
+                                <img src="image/equipments/a800-sxm4.jpg" alt="NVIDIA A800-SXM4-80GB" loading="lazy">
+                            </div>
+                            <div class="equipment-info">
+                                <h3>NVIDIA A800-SXM4-80GB</h3>
+                                <ul class="equipment-meta">
+                                    <li><strong>Count:</strong> 16</li>
+                                    <li><strong>Memory per GPU:</strong> 80 GB</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+                </section>
 
+                <h2 class="section-title">Laboratory Equipments</h2>
                 <div class="equipment-grid">
                     <article class="equipment-card">
                         <div class="equipment-image">
@@ -90,8 +116,8 @@
                     </article>
 
                     <article class="equipment-card">
-                        <div class="equipment-media-placeholder">
-                            <span>Photo coming soon</span>
+                        <div class="equipment-image product-image">
+                            <img src="image/equipments/bambu-p2s.jpg" alt="Bambu Lab P2S 3D printer" loading="lazy">
                         </div>
                         <div class="equipment-info">
                             <h3>Bambu Lab P2S 3D Printer</h3>
@@ -105,8 +131,8 @@
                     </article>
 
                     <article class="equipment-card">
-                        <div class="equipment-media-placeholder">
-                            <span>Photo coming soon</span>
+                        <div class="equipment-image product-image">
+                            <img src="image/equipments/paxini-sensor.png" alt="Example of a PaXini tactile sensor module" loading="lazy">
                         </div>
                         <div class="equipment-info">
                             <h3>PaXini Tactile Sensor Modules</h3>

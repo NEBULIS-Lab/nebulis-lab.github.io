@@ -3100,15 +3100,6 @@ main {
   }
 }
 
-.equipment-intro {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto var(--space-10);
-  color: var(--color-muted);
-  font-size: 1rem;
-  line-height: 1.7;
-}
-
 .equipment-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -3138,8 +3129,7 @@ main {
   box-shadow: var(--shadow-md);
 }
 
-.equipment-image,
-.equipment-media-placeholder {
+.equipment-image {
   aspect-ratio: 16/9;
   width: 100%;
   background: #0f172a;
@@ -3147,30 +3137,27 @@ main {
   overflow: hidden;
 }
 
+.gpu-section {
+  margin-bottom: var(--space-12);
+}
+
+.product-image,
+.gpu-section .equipment-image {
+  background: #fff;
+}
+
+.equipment-image.product-image img,
+.gpu-section .equipment-image img {
+  object-fit: contain;
+  box-sizing: border-box;
+  padding: var(--space-4);
+}
+
 .equipment-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.equipment-media-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.85);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.equipment-media-placeholder::before {
-  content: '';
-  position: absolute;
-  inset: 22px;
-  border: 1.5px dashed rgba(255, 255, 255, 0.35);
-  border-radius: var(--radius-md);
 }
 
 .equipment-info {
@@ -4395,10 +4382,39 @@ main {
 }
 
 .publication-list-meta {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: var(--space-3);
   margin-bottom: var(--space-1);
+}
+
+.publication-year,
+.publication-ccf {
+  box-sizing: border-box;
+  flex: 0 0 4.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  padding: var(--space-1) 0;
+  border-radius: var(--radius-full);
+}
+
+.publication-ccf {
+  color: #be123c;
+  background: #ffe1e6;
+}
+
+.publication-ccf[data-rank="B"] {
+  color: #006958;
+  background: #def7ef;
+}
+
+.publication-ccf[data-rank="C"] {
+  color: #754815;
+  background: #fff1db;
 }
 
 .publication-list-title {
@@ -4635,10 +4651,6 @@ main {
 .publication-year {
   background: var(--color-primary);
   color: var(--color-bg);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-full);
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 
 .publication-venue {

@@ -106,6 +106,14 @@ function renderPublications(publications, listEl, lang, state, errorMessage) {
     yearSpan.textContent = pub.year;
     meta.appendChild(yearSpan);
 
+    if (['A', 'B', 'C'].includes(pub.ccf)) {
+      const rank = document.createElement('span');
+      rank.className = 'publication-ccf';
+      rank.dataset.rank = pub.ccf;
+      rank.textContent = 'CCF ' + pub.ccf;
+      meta.appendChild(rank);
+    }
+
     const venueSpan = document.createElement('span');
     venueSpan.className = 'publication-venue';
     venueSpan.textContent = lang === 'zh' ? (pub.venueZh || pub.venue_zh || pub.venue) : pub.venue;
