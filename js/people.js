@@ -25,7 +25,7 @@ function loadPeopleData() {
     
     console.log('Loading people data from:', jsonPath);
     
-    fetch(jsonPath)
+    fetch(jsonPath, { cache: 'no-cache' })
         .then(response => {
             console.log('Response status:', response.status, response.statusText);
             if (!response.ok) {
@@ -174,7 +174,10 @@ function createPersonCard(person) {
     const safeInitialDescription = escapeHtml(initialDescription);
     const safeAvatar = escapeHtmlAttr(person.avatar || '');
     const safeHomepage = escapeHtmlAttr(person.homepage || '');
-    const safeScholar = escapeHtmlAttr(person.scholar || '');
+    const scholar = (person.scholar || '').trim();
+    const hasProfile = /^https:\/\/scholar\.google\.com(?:\.hk)?\/citations\?/i.test(scholar)
+        && /^[\w-]{12}$/.test(new URL(scholar).searchParams.get('user') || '');
+    const safeScholar = escapeHtmlAttr(scholar);
     const safeGithub = escapeHtmlAttr(person.github || '');
     const safeEmail = escapeHtmlAttr(person.email || '');
 
@@ -201,7 +204,7 @@ function createPersonCard(person) {
         // Regular links for other people
         linksHTML = `
         <div class="person-links">
-            ${person.scholar ? `<a href="${safeScholar}" class="person-link" target="_blank" rel="noopener noreferrer" data-zh="Google Scholar" data-en="Google Scholar">Google Scholar</a>` : ''}
+            ${hasProfile ? `<a href="${safeScholar}" class="person-link" target="_blank" rel="noopener noreferrer" data-zh="Google Scholar" data-en="Google Scholar">Google Scholar</a>` : ''}
             ${person.github ? `<a href="${safeGithub}" class="person-link" target="_blank" rel="noopener noreferrer" data-zh="GitHub" data-en="GitHub">GitHub</a>` : ''}
             ${person.email ? `<a href="mailto:${safeEmail}" class="person-link" data-zh="邮箱" data-en="Email">Email</a>` : ''}
         </div>
