@@ -5295,3 +5295,16 @@ body.news-page .nav-link:hover {
   margin-bottom: 0;
   font-size: 1.8rem;
 }
+
+@media (max-width: 767px) {
+  .news-list-image:has(img[src="image/news/20261218.jpg"]) {
+    max-height: none;
+    aspect-ratio: 692 / 518;
+  }
+
+  #news-2026-11-06-iot-award .news-list-image,
+  #news-2026-10-22-mass-panel .news-list-image {
+    max-height: none;
+    aspect-ratio: 3 / 2;
+  }
+}

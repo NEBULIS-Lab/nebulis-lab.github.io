@@ -103,6 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
       });
 
       renderNews(loadedNewsItems, listEl, getNewsPageLanguage());
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
     })
     .catch(error => {
       console.error('Failed to load news:', error);
@@ -121,6 +122,7 @@ function createNewsListItem(newsItem, lang) {
   const messages = newsMessages[lang] || newsMessages.en;
   const li = document.createElement('li');
   li.className = 'news-list-item';
+  if (newsItem.id) li.id = newsItem.id;
 
   const content = document.createElement('div');
   content.className = 'news-list-content';
