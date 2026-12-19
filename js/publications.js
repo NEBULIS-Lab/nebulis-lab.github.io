@@ -1,5 +1,41 @@
 let loadedPublications = [];
 
+// Ningxin Su and advised students, following the personal publications page.
+const highlightedAuthors = new Set([
+  'Ningxin Su',
+  'Chenglong Zhang',
+  'Chengyu Wu',
+  'Feiyang You',
+  'Freeman Cheng',
+  'Shuaijun Liu',
+  'Shuyang Hao',
+  'Xingwei Chen',
+  'Xuhao Liu'
+]);
+
+function appendAuthors(container, pub, lang) {
+  const names = lang === 'zh' ? (pub.authorsZh || pub.authors_zh || pub.authors) : pub.authors;
+  const canonicalNames = pub.authors.split(', ');
+  names.split(', ').forEach((name, index) => {
+    if (index) container.append(', ');
+    const author = canonicalNames[index];
+    if (highlightedAuthors.has(author)) {
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      container.append(strong);
+    } else {
+      container.append(name);
+    }
+    if (author && author === pub.correspondingAuthor) {
+      const star = document.createElement('sup');
+      star.textContent = '*';
+      star.title = lang === 'zh' ? '通讯作者' : 'Corresponding author';
+      star.setAttribute('aria-label', star.title);
+      container.append(star);
+    }
+  });
+}
+
 const publicationMessages = {
   en: {
     noPublications: 'No publications available.',
@@ -132,7 +168,7 @@ function renderPublications(publications, listEl, lang, state, errorMessage) {
 
     const authors = document.createElement('p');
     authors.className = 'publication-list-authors';
-    authors.textContent = lang === 'zh' ? (pub.authorsZh || pub.authors_zh || pub.authors) : pub.authors;
+    appendAuthors(authors, pub, lang);
 
     textWrapper.appendChild(meta);
     textWrapper.appendChild(title);
